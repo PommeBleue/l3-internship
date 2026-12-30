@@ -1,0 +1,52 @@
+\begin{tikzpicture}[scale=1.75, font=\small, line cap=round,
+    niveau bas/.style={AccColor2,very thick},
+    niveau haut/.style={AccColor1,very thick},
+    trajet/.style={thick,postaction={decorate},
+        decoration={markings,mark=at position .55 with {\arrow{latex}}}}]
+    % Dans les coordonnées divisées par la racine de epsilon.
+    \pgfmathsetmacro{\petit}{sqrt((sqrt(2)-1)/2)}
+    \pgfmathsetmacro{\grand}{sqrt((sqrt(2)+1)/2)}
+    \draw[->,gray] (-1.38,0) -- (1.38,0) node[above] {$u$};
+    \draw[->,gray] (0,-1.30) -- (0,1.30) node[right] {$v$};
+    \fill (0,0) circle (1pt) node[below right] {$x$};
+    \foreach \angle in {0,180}{
+        \begin{scope}[rotate=\angle]
+            \draw[niveau bas] plot[domain=-\petit:\petit,samples=31]
+                ({sqrt(1+\x*\x)},\x);
+            \draw[niveau haut] plot[domain=-\petit:\petit,samples=31]
+                (\x,{sqrt(1+\x*\x)});
+            \foreach \s in {-1,1}{
+                \draw[trajet] plot[domain=\grand:\petit,samples=31]
+                    (\x,{\s/(2*\x)});
+            }
+        \end{scope}
+    }
+    \node[AccColor2] at (-.80,.24) {$I$};
+    \node[AccColor2] at (.80,.24) {$J$};
+    \node[AccColor1] at (.28,.78) {$V_b$};
+    \node[AccColor1] at (.28,-.78) {$V_b$};
+
+    \draw[->,thick] (1.55,0) -- (2.05,0);
+
+    % Octogone régulier, de même orientation que D.
+    \begin{scope}[xshift=3.6cm]
+        \pgfmathsetmacro{\huitieme}{tan(22.5)}
+        \fill[AccColor3!18] (-\huitieme,-1) rectangle (\huitieme,1);
+        \foreach \s/\arcname/\piece in {-1/I/P,1/J/Q}{
+            \begin{scope}[xscale=\s]
+                \fill[AccColor2!9] (1,-\huitieme) -- (1,\huitieme)
+                    -- (\huitieme,1) -- (\huitieme,-1) -- cycle;
+                \draw[niveau bas] (1,-\huitieme) -- (1,\huitieme);
+                \draw[thick,densely dashed] (\huitieme,-1) -- (\huitieme,1);
+                \foreach \t in {-1,1}{
+                    \draw[trajet] (1,{\t*\huitieme}) -- (\huitieme,\t);
+                }
+                \node[AccColor2] at (1.18,0) {$\arcname$};
+                \node at (.70,0) {$\piece$};
+            \end{scope}
+            \draw[niveau haut] (-\huitieme,\s) -- (\huitieme,\s);
+            \node[AccColor1] at (0,{1.18*\s}) {$V_b$};
+        }
+        \node at (0,0) {$R$};
+    \end{scope}
+\end{tikzpicture}

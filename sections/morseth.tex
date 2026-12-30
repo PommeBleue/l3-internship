@@ -562,74 +562,126 @@ plus difficile : le passage d'une valeur critique d'indice $1$.
 \end{thm}
 
 \begin{proof}
-    On pose $c=f(x)$. 
-    Soit $\varepsilon > 0$ tel que $W_{c-3\varepsilon,c+3\varepsilon}$ ne contient aucun point 
-    critique.
-    On peut supposer $a=c-2\varepsilon$ et $b=c+2\varepsilon$. 
-    Prenons $\varphi:U_{2\varepsilon}\to D(\sqrt{2\varepsilon})$ comme dans la preuve du théorème 
-    précédent, et $U_\varepsilon$ défini également de la même manière.
-    On note $I$ et $J$ les segments d'intersection de $V_a$ avec $U_\varepsilon$.
-    On pose $K=\overline{V_a-(I\cup J)}$ et $T=\overline{W_{a,b}-U_{2\varepsilon}}$.
-    On montre qu'il y a difféomorphisme entre $T$ et $K\times[a,b]$.
+    On pose $c=f(x)$. Comme précédemment, on peut supposer $a=c-\varepsilon$ et
+    $b=c+\varepsilon$ avec $\varepsilon>0$ aussi petit que l'on veut, en vertu du
+    théorème sur les valeurs régulières.
 
-    On prend un pseudo-gradient $X$ adapté à $f$, une application $\alpha:S\to\R$ lisse égale 
-    à $1$ sur $T$ et nulle en dehors d'un voisinage tubulaire compact $T_1$ de $T$. 
-    On définit $Y(y)=\frac{\alpha(y)}{\dd fX(y)}X(y)$ pour $y\in T_1$ et $Y(y)=0$ sinon.
-    Soit $\varphi$ le groupe à un paramètre de difféomorphismes engendré par $Y$.
-    On pose $\Phi:(y,t)\in K\times[a,b]\to T\mapsto\varphi_{t-a}(y)$. 
-    Cette application est bien définie, car on a bien $\varphi{t-a}(y)\in T$ pour tout 
-    $(y,t)\in K\times[a,b]$.
-    Pour s'en assurer, on pose $\gamma_y(t)=f(\varphi_{t-a}(y))$, et on établit 
-    $\gamma_y'(t)=\alpha(\varphi_{t-a}(y))\in[0,1]$,
-    donc par l'inégalité des accroissements finis, on a $\gamma_y(t)-\gamma_y(a)\leq t-a$, 
-    donc $\gamma_y(t)\leq b$, mais $\gamma_y$ est croissante donc $\gamma_y(t)\in[a,b]$ pour 
-    tout $t\in[a,b]$, car $\gamma_y(a)=a$. 
-    Donc, comme on l'a déjà vu, $\varphi_{t-a}(y)$ reste dans $W_{a,b}$ pour 
-    $(y,t)\in K\times[a,b]$. 
-    Mais on veut aussi s'assurer que $\varphi_{t-a}(y)$ ne sera jamais dans 
-    $\Int U_{2\varepsilon}$. 
-    C'est immédiat, car si $\varphi_{t-a}(y)$ entre dans 
-    $\Int U_{2\varepsilon}$, il devra à un moment être dans la frontière, puisqu'il commence 
-    à $y\in K$, et la frontière est décrite par des courbes intégrales de $Y$, et donc 
-    $\varphi_{t-a}(y)$ serait complètement dans la frontière et jamais à l'intérieur ce qui 
-    est absurde. $\Phi$ est injective du fait que $\gamma_y$ est linéaire pour $t\in[a,b]$ et 
-    du fait de l'injectivité de $\varphi_{t-a}$. 
-    Sa surjectivité est plus délicate à montrer. 
-    Prenons $z\in T$, et regardons la courbe intégrale $g:t\mapsto\varphi_t(z)$, qui commence à 
-    $z$, et posons $\gamma_0:f(g(t))$, fonction lisse de dérivée comprise entre $0$ et $1$, égale 
-    à $1$ si $g(t)\in T$. 
-    Il existe alors $t_0\leq 0$ vérifiant $\gamma_0(t_0)=a$, sinon, comme $\gamma_0(0)\geq a$, 
-    pour tout $t\leq 0$, $\gamma_0(t)>a$, et alors,
-    par croissante de $\gamma_0$ et comme $g$ est une courbe intégrale commençant en $z$, $g(t)$ 
-    ne rencontre jamais $\Int U_{2\varepsilon}$, et donc $\gamma_0$ est linéaire d'où 
-    $\gamma_0(t)=t+f(z)>a$ pour tous $t\leq 0$ ce qui n'est pas.
-    Mais $a-t_0\in[a,b]$, car $a=h(t_0)=t_0+f(z)$, donc $\gamma_0(t_0)=f(\varphi_{t_0}(z))=a$ 
-    soit $\varphi_{t_0}(z)\in V_a$, qui est nécessairement dans $K$ aussi, puisque sinon 
-    $\varphi_t(z)$ intersecte une courbe intégrale incluse dans la frontière. 
-    Finalement $z=\Phi(\varphi_{t_0}(z),a-t_0)$.
-
-
-    À présent, on découpe $U_\varepsilon$ en trois parties $P,Q,R$ toutes homéomorphes à des 
-    rectangles comme dans la figure ci-dessous. 
-    \begin{center}
-        \includegraphics{figures/scan/decoup.png}
-    \end{center}
-    On prend $\Phi_1 :I\times[a,b]\to P$ et $\Phi_2:J\times[a,b]\to Q$ des homéomorphismes et 
-    on pose 
+    Soit $X$ un pseudo-gradient adapté à $f$. Prenons $\psi:U\to V$ une carte de Morse de
+    $f$ en $x$ dans laquelle on a
     \[
-        \left\lbrace\begin{array}{c c } 
-            \Phi(y,t) &y\in K,\\ 
-            \Phi_1(y,t) & y\in I,\\ 
-            \Phi_2(y,t) & y\in J.
-        \end{array}\right.
+        f\circ\psi^{-1}(u,v)=c-u^2+v^2,\quad X=-2u\partial_u+2v\partial_v
     \]
-    Cette application $V_a\times [a,b]\to T\cup P\cup Q$ (car $K\cup I\cup J= V_a$) est bien 
-    définie et est un homéomorphisme. 
-    En remarquant que $T\cup P\cup Q=\overline{W_{a,b}-R}$ puis 
-    $M_a\cup T\cup Q\cup P=\overline{M_b-R}$, on obtient, en recollant les cylindres de 
-    $V_a\times[a,b]$ avec les composantes de $\overline{M_b-R}$ que $M_b-R$ est homéomorphe 
-    à $M_a$ et donc $M_b$ est obtenu en recollant les côtés opposés rectangle $R$ à deux 
-    segments de $M_a$ distincts.
+    La courbe intégrale de $X$ commençant en $(u,v)$ est donnée, tant qu'on reste dans
+    la carte, par $t\mapsto(ue^{-2t},ve^{2t})$. On remarque alors que le produit des
+    deux coordonnées est constant. Pour délimiter le voisinage de $x$ que l'on
+    va retirer de $W_{a,b}$, on impose donc une condition sur ce produit. On pose
+    \[
+        D=\psi^{-1}\left(\lbrace (u,v)\in\R^2,\ |v^2-u^2|\leq\varepsilon,\
+        |2uv|\leq\varepsilon\rbrace\right)
+    \]
+    L'ensemble dont on prend la pré-image est bien inclus dans $V$ pour
+    $\varepsilon$ assez petit puisqu'on y a
+    $(u^2+v^2)^2=(v^2-u^2)^2+4u^2v^2\leq 2\varepsilon^2$.
+
+    En passant en coordonnées polaires, on voit que la frontière de $D$ dans la carte
+    a pour équation
+    \[
+        r^2\max(|\cos(2\theta)|,|\sin(2\theta)|)=\varepsilon
+    \]
+    On obtient donc huit arcs qui se rencontrent pour $\theta=\pi/8+k\pi/4$, $k\in\Z$.
+    On note $I$ et $J$ les deux segments d'intersection de $V_a$ avec $D$. De même,
+    $V_b$ rencontre $D$ suivant deux segments et les quatre arcs restants, d'équation
+    $|2uv|=\varepsilon$, sont des portions de courbes intégrales de $X$ allant de
+    $V_a$ à $V_b$ (voir la figure ci-dessous).
+
+    \begin{center}
+        \input{figures/tikz/decoup.tex}\\
+        \textit{La région $D$ dans la carte de Morse et son découpage
+        après redressement. Les flèches indiquent le sens du flot.}
+    \end{center}
+
+    On pose $K=\overline{V_a-(I\cup J)}$ et $T=\overline{W_{a,b}-D}$.
+    On va montrer que $T$ est homéomorphe à $K\times[a,b]$.
+    Comme $T$ est compact et ne contient aucun point critique de $f$, on peut prendre
+    $\alpha:S\to\R$ lisse égale à $1$ sur un voisinage de $T$ et nulle au voisinage
+    des points critiques de $f$. On pose alors
+    $Y(y)=\frac{\alpha(y)}{\dd f(X(y))}X(y)$ si $y$ n'est pas point critique de $f$
+    et $Y(y)=0$ sinon. Soit $\varphi$ le groupe à un paramètre de difféomorphismes
+    engendré par $Y$.
+
+    Prenons $z\in T$ et posons $\gamma_z(t)=f(\varphi_t(z))$. Tant que $\varphi_t(z)$
+    est dans $T$, on a $\gamma_z'(t)=\alpha(\varphi_t(z))=1$, d'où
+    $\gamma_z(t)=t+f(z)$. Or, sur les quatre arcs de $T\cap D$, $Y$ est
+    colinéaire à $X$ et ne s'annule pas. Ces arcs sont donc également des portions
+    de courbes intégrales de $Y$. Par unicité dans le théorème de Cauchy-Lipschitz,
+    la courbe intégrale de $Y$ issue de $z$ ne peut les traverser et reste donc
+    dans $T$ tant qu'elle est dans $W_{a,b}$.
+    Ainsi $\varphi_t(z)\in T$ pour tout $t\in[a-f(z),b-f(z)]$.
+    On peut alors poser
+    \[
+        \Phi:K\times[a,b]\to T,\quad (y,t)\mapsto\varphi_{t-a}(y)
+    \]
+    L'application $\Phi$ est un homéomorphisme. En effet, pour tout $z\in T$,
+    $\varphi_{a-f(z)}(z)\in K$ et on vérifie que l'application continue
+    $z\mapsto(\varphi_{a-f(z)}(z),f(z))$ est la réciproque de $\Phi$.
+
+    À présent, on découpe $D$ en trois parties $P,Q,R$ comme dans la figure
+    ci-dessus. En joignant les extrémités de chacun des huit arcs, on obtient
+    un octogone régulier, ces arcs se déduisant les uns des autres par rotations
+    d'angle $\pi/4$. Notons $d$ l'abscisse commune aux extrémités de
+    $J$. Pour $|\theta|\leq\pi/8$, la demi-droite d'angle $\theta$ issue de $0$
+    rencontre $J$ et sa corde aux distances respectives
+    $r=\sqrt{\varepsilon/\cos(2\theta)}$ et $s=d/\cos\theta$ de $0$.
+    Il suffit donc de faire sur cette demi-droite une homothétie de centre $0$ et
+    de rapport $s/r$, et de procéder de même sur les sept autres secteurs.
+    Pour $\theta=\pm\pi/8$, on a $r=s$, les applications ainsi définies coïncident
+    donc sur les demi-droites communes. La continuité en $0$ vient du fait que $s/r$
+    est borné et on obtient la réciproque en échangeant $r$ et $s$.
+    On prend alors pour $P,Q,R$ les pré-images des deux trapèzes et du rectangle
+    délimités par les pointillés.
+
+    Pour prolonger $\Phi$ à $V_a\times[a,b]$, on construit deux homéomorphismes
+    $\Phi_1:I\times[a,b]\to P$ et $\Phi_2:J\times[a,b]\to Q$.
+    Comme les deux extrémités de $I$ appartiennent à $K$, il faut que, pour
+    chacune de ces extrémités $y$, on ait
+    $\Phi_1(y,t)=\Phi(y,t)$ pour tout $t\in[a,b]$. Si de plus on pose
+    $\Phi_1(y,a)=y$ pour tout $y\in I$, on a déjà défini $\Phi_1$ sur trois des
+    côtés du rectangle. On envoie alors homéomorphiquement $I\times\{b\}$ sur
+    $P\cap R$ en tenant compte des images des extrémités qui sont déjà fixées.
+
+    Pour prolonger cet homéomorphisme des bords, on identifie $I$ à un intervalle
+    et $P$ au trapèze de la figure. On choisit un point à l'intérieur du rectangle
+    et un point à l'intérieur du trapèze. Il suffit alors d'envoyer affinement
+    chaque segment joignant le premier point à un point du bord sur le segment
+    correspondant du trapèze, la réciproque s'obtenant de la même manière.
+    On procède de même pour $\Phi_2$ et comme $K\cup I\cup J=V_a$, on a bien par
+    recollement un homéomorphisme de $V_a\times[a,b]$ sur $T\cup P\cup Q$ qui
+    à tout $(y,a)$ associe $y$.
+
+    Montrons que $M_a\cup T\cup P\cup Q$ est homéomorphe à $M_a$.
+    Soit $\delta>0$ assez petit pour que
+    $W_{a-\delta,a}$ ne contienne pas de point critique de $f$. Comme on vient de
+    le faire pour $T$, on identifie $W_{a-\delta,a}$ à $V_a\times[a-\delta,a]$,
+    en faisant correspondre à tout $y\in V_a$ le point $(y,a)$. On a donc, après
+    recollement, $V_a\times[a-\delta,b]$ qu'on ramène sur $V_a\times[a-\delta,a]$
+    par une application affine croissante sur la deuxième variable, en laissant
+    $M_{a-\delta}$ fixe. Les côtés $P\cap R$ et $Q\cap R$ sont envoyés
+    respectivement sur $I$ et $J$ et il ne reste plus qu'à recoller $R$ pour
+    obtenir $M_b$, d'où la première partie du théorème.
+
+    Enfin, $a$ étant une valeur régulière de $f$, $V_a$ est une variété compacte
+    de dimension $1$ sans bord, donc une réunion finie de cercles. Pour passer
+    de $V_a$ à $V_b$, on remplace $I$ et $J$ par les deux autres côtés de $R$.
+    Si $I$ et $J$ sont sur deux cercles distincts, le recollement les réunit
+    en un seul cercle. Sinon, une fois retirés les intérieurs de $I$ et $J$, il reste
+    deux segments que l'on peut soit refermer chacun sur lui-même, soit recoller
+    l'un à l'autre pour n'avoir qu'un cercle, d'où le résultat.
+
+    Remarquons que $S$ étant orientable, ce dernier cas est exclu. En effet, si
+    on parcourt le cercle en gardant $M_a$ à gauche, on parcourt $I$ et $J$ l'un
+    de bas en haut, l'autre de haut en bas dans la carte de Morse. Les deux
+    extrémités du haut sont donc déjà reliées entre elles,
+    de même pour celles du bas, et on obtient bien deux cercles.
 \end{proof}
 
 Analysons plus en détail ce qu'il se produit lors du passage d'un point critique d'indice $1$. 

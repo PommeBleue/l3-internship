@@ -1,22 +1,41 @@
-\begin{tikzpicture}[scale=1.2]
-    \coordinate (p1) at (2.05,2.55);
-    \coordinate (p2) at (3,2);
-    \coordinate (p3) at (3.95,2.55);
-    \path[draw, thick] plot [smooth cycle,tension=1] coordinates {(p1) (p2) (p3)};
-    \draw[thick] (2,2.5) arc (180:360:1 and .16);
-    \draw[very thick, arrow] (4, 2.25) -- (5,2.25);
-    \coordinate (p1) at (5.05,2.55);
-    \coordinate (p2) at (6,2);
-    \coordinate (p3) at (6.95,2.55);
-    \path[draw, thick] plot [smooth cycle,tension=1] coordinates {(p1) (p2) (p3)};
-    \draw[thick] (5,2.5) arc (180:360:1 and .16);
-    \draw[thick] (5.7,2.66) -- ++(0.2,-.32);
-    \draw[thick] (6.1,2.66) -- ++(0.2,-.32);
-    \draw[very thick, arrow] (7, 2.25) -- (8,2.25);
-    \draw[thick] (8.05,2.55) -- ++(1.5,0);
-    \draw[thick] (8.05,2) -- ++(1.5,0);
-    \draw[thick] (8.05,2) arc (270:90:.1 and .275);
-    \draw[thick,dashed] (8.05,2) arc (-90:90:.1 and .275);
-    \draw[thick] (9.55,2) arc (270:90:.1 and .275);
-    \draw[thick] (9.55,2) arc (-90:90:.1 and .275);
+\begin{tikzpicture}[thick, line join=round, line cap=round]
+    % Le cylindre est courbé en U pour montrer les deux cercles du bord.
+    \foreach \etape in {1,2}{
+        \begin{scope}[xshift={(\etape-1)*6.5cm}]
+            \def\exterieur{(-1.95,1.30)
+                .. controls (-2.05,-.65) and (-1.52,-1.62) .. (0,-1.62)
+                .. controls (1.52,-1.62) and (2.05,-.65) .. (1.95,1.30)}
+            \def\interieur{(.65,1.30) -- (.65,0)
+                arc (0:-180:.65 and .54) -- (-.65,1.30)}
+            \shade[ball color=gray!90,opacity=.2]
+                \exterieur -- \interieur -- cycle;
+            \draw \exterieur;
+            \draw \interieur;
+
+            % Les deux côtés libres de R_1 appartiennent à des bords distincts.
+            \path[draw,fill=AccColor1!35]
+                (-1.81,1.17) .. controls (-1.85,-.54) and (-1.31,-1.46) .. (0,-1.46)
+                .. controls (1.31,-1.46) and (1.85,-.54) .. (1.81,1.17)
+                -- (1.42,1.09) .. controls (1.44,-.26) and (1.03,-.89) .. (0,-.89)
+                .. controls (-1.03,-.89) and (-1.44,-.26) .. (-1.42,1.09) -- cycle;
+            \node at (0,-1.17) {\small $R_1$};
+
+            \ifnum\etape=1
+                \foreach \x in {-1.3,1.3}
+                    \draw[fill=black!13] (\x,1.30) ellipse (.65 and .21);
+            \else
+                % R_2 réunit les ouvertures en une seule composante de bord.
+                \path[draw,fill=black!13] (-1.3,1.51) -- (1.3,1.51)
+                    arc (90:-90:.65 and .21) -- (-1.3,1.09)
+                    arc (270:90:.65 and .21) -- cycle;
+                \path[draw,fill=AccColor2!35]
+                    (-1.3,1.09) -- (1.3,1.09)
+                    .. controls (.76,1.09) and (.65,.64) .. (.65,0)
+                    arc (0:180:.65 and .54)
+                    .. controls (-.65,.64) and (-.76,1.09) .. cycle;
+                \node at (0,.82) {\small $R_2$};
+            \fi
+        \end{scope}
+    }
+    \draw[very thick,arrow,bend left=10] (2.12,.22) to (4.38,.22);
 \end{tikzpicture}
