@@ -4,7 +4,7 @@
     Soit $f:S\to \R$ une fonction de Morse sur une surface $S$. 
     Alors $f$ est "une bonne fonction de Morse" si $f$ est ordonnée et 
     si elle ne possède qu'un seul point critique d'indice $0$ et un seul 
-    point critique d'indice $1$.
+    point critique d'indice $2$.
 \end{defi}
 
 \begin{prop}
@@ -29,6 +29,141 @@
 \begin{thm}
     Toute surface admet une bonne fonction de Morse.
 \end{thm}
+
+\begin{proof}
+    Parmi les fonctions de Morse ordonnées sur $S$, dont on a montré l'existence
+    dans la section précédente, prenons-en une, notée $f$, ayant le moins possible de
+    points critiques. On va montrer que $f$ n'admet qu'un seul minimum local.
+    Ceci suffira pour conclure puisque $-f$ est également ordonnée et a autant de
+    points critiques que $f$.
+
+    Supposons que $f$ admette au moins deux minima locaux. Faisons croître $a$
+    de sorte que $M_a$ passe de l'ensemble vide à $S$. Le passage d'une valeur
+    critique d'indice $0$ rajoute une composante connexe à $M_a$, celui d'une
+    valeur critique d'indice $2$ ne change pas le nombre de composantes connexes
+    puisqu'on recolle un disque le long d'un cercle. Or $S$ est connexe. Il existe
+    donc un point critique $q$ d'indice $1$ au passage duquel on recolle un
+    rectangle le long de deux segments appartenant à deux composantes connexes
+    distinctes de $M_a$.
+
+    On prend un pseudo-gradient $X$ adapté à $f$ de sorte qu'aucune courbe
+    intégrale de $X$ ne joigne deux points critiques d'indice $1$ (voir la preuve
+    du théorème 5.13 dans [3]). Dans une carte de Morse en $q$ adaptée à $X$,
+    on a
+    \[
+        f(u,v)=f(q)-u^2+v^2,\qquad X=-2u\partial_u+2v\partial_v
+    \]
+    Prenons $c=f(q)-\varepsilon$ avec $\varepsilon>0$ assez petit.
+    Les points $(\sqrt\varepsilon,0)$ et $(-\sqrt\varepsilon,0)$ appartiennent
+    chacun à l'un des deux segments $I$ et $J$ de $V_c$ de la preuve du
+    théorème 3.2.5. Dans la carte, les courbes intégrales de $-X$ issues de
+    ces deux points sont données par $t\mapsto(\pm\sqrt\varepsilon e^{2t},0)$.
+    Elles tendent donc vers $q$ quand $t$ tend vers $-\infty$. Pour $t\geq 0$,
+    $f$ étant décroissante le long de ces courbes, elles restent dans deux
+    composantes connexes distinctes de $M_c$. Chacune converge vers un point
+    critique de $f$ quand $t$ tend vers $+\infty$ (proposition 5.10 de [3]),
+    nécessairement d'indice $0$ vu le choix de $X$ et le fait que $f$ est ordonnée.
+    On a donc deux minima locaux distincts $p$ et $p'$, avec, quitte à les
+    intervertir, $f(p)>f(p')$.
+
+    On va modifier $f$ au voisinage de la courbe allant de $p$ à $p'$ en passant
+    par $q$, de sorte à supprimer les deux points critiques $p$ et $q$.
+    Dans les cartes de Morse adaptées à $X$ en $p$ et $p'$, les courbes intégrales
+    sont portées par des droites passant par l'origine. On peut donc prolonger
+    un peu la courbe au-delà de $p$ et l'arrêter avant $p'$, en un point où
+    $f$ prend une valeur strictement inférieure à $f(p)$. On obtient ainsi un
+    arc lisse plongé que l'on paramètre par $\gamma:[a,b]\to S$ en allant de
+    $p$ vers $q$, puis vers $p'$. Posons $h=f\circ\gamma$ et notons
+    $r$ et $s$ les réels tels que $\gamma(r)=p$ et $\gamma(s)=q$. On a alors
+    $a<r<s<b$, $h(b)<h(r)$ et
+    \[
+        h'<0\ \text{sur }[a,r[\ \text{et sur } ]s,b],\qquad
+        h'>0\ \text{sur } ]r,s[
+    \]
+
+    Montrons qu'on peut prendre des coordonnées $(t,u)$ au voisinage de cet arc
+    de sorte que $\gamma(t)$ ait pour coordonnées $(t,0)$ et que
+    $f(t,u)=h(t)+u^2$. C'est déjà le cas au voisinage de $p$ et de $q$ en
+    prenant pour deuxième coordonnée celle des cartes de Morse, quitte à faire
+    une rotation de la carte en $p$.
+
+    Soit $Z$ un champ de vecteurs transverse à l'arc et coïncidant au voisinage
+    de $p$ et de $q$ avec le deuxième vecteur des cartes précédentes. Pour le
+    construire, il suffit de choisir les vecteurs transverses du même côté de
+    l'arc (quitte à changer le signe de la deuxième coordonnée) et d'utiliser
+    une partition de l'unité. Notons $F(t,u)$ l'image de $\gamma(t)$ au temps
+    $u$ par le groupe à un paramètre de difféomorphismes engendré par $Z$.
+    Au voisinage de $p$ et de $q$, on a donc bien $f(F(t,u))=h(t)+u^2$.
+
+    Il reste à obtenir cette égalité en dehors des deux cartes. Retirons de
+    l'arc deux petits intervalles ouverts contenant respectivement $p$ et $q$
+    et dont les adhérences sont contenues dans ces cartes. Notons $K$ le
+    compact restant. Comme dans la preuve du théorème sur les valeurs régulières,
+    on prend un champ de vecteurs $Y$ multiple de $X$, égal à $X/\dd f(X)$ au
+    voisinage de $K$ et nul au voisinage des points critiques de $f$.
+    Soit $\varphi$ le groupe à un paramètre de difféomorphismes engendré par $Y$.
+    On pose
+    \[
+        \tau(t,u)=h(t)+u^2-f(F(t,u)),\quad
+        G(t,u)=\varphi_{\tau(t,u)}(F(t,u))
+    \]
+    Si $\gamma(t)\in K$, on a, pour $|u|$ assez petit,
+    \[
+        f(G(t,u))=f(F(t,u))+\tau(t,u)=h(t)+u^2
+    \]
+    En effet, puisque $\tau(t,0)=0$, on peut par compacité de $K$ prendre
+    $|u|$ assez petit pour que les courbes intégrales considérées restent
+    dans le voisinage où $\dd f(Y)=1$ entre les temps $0$ et $\tau(t,u)$.
+    Si $\gamma(t)\notin K$, l'égalité est déjà vérifiée puisque
+    $\tau(t,u)=0$.
+
+    On a $G(t,0)=\gamma(t)$ et $\partial_uG(t,0)$ ne diffère de
+    $Z(\gamma(t))$ que d'un multiple de $\gamma'(t)$, puisque $Y$ est tangent
+    à l'arc. Ainsi $\dd G_{(t,0)}$ est inversible. On peut prolonger $\gamma$
+    un peu au-delà de ses extrémités pour appliquer le théorème d'inversion
+    locale également en $(a,0)$ et $(b,0)$. Par
+    compacité, $G$ est un difféomorphisme sur son image pour $|u|<\delta$
+    avec $\delta>0$ assez petit. En effet, si on n'avait pas l'injectivité
+    pour un tel $\delta$, on trouverait deux suites de points distincts
+    de même image deux à deux, dont les deuxièmes coordonnées tendent vers
+    $0$. Quitte à extraire, ces deux suites convergeraient vers un même
+    $(t,0)$ par injectivité de $\gamma$, ce qui contredirait l'injectivité
+    locale de $G$ en ce point.
+
+    À présent, soit $\ell$ une fonction affine strictement décroissante sur
+    $[a,b]$ à valeurs dans $]h(b),h(r)[$. On va remplacer $h$ par $\ell$
+    sur $[r,s]$. Prenons $\alpha:[a,b]\to[0,1]$ lisse, nulle au voisinage
+    de $a$ et de $b$, égale à $1$ sur $[r,s]$, croissante sur $[a,r]$ et
+    décroissante sur $[s,b]$. On peut supposer que $\alpha$ ne décroît
+    que là où $h<\ell$, cette inégalité étant vérifiée en $b$.
+    Posons $k=(1-\alpha)h+\alpha\ell$. On a
+    \[
+        k'=(1-\alpha)h'+\alpha\ell'+\alpha'(\ell-h)<0
+    \]
+    En effet, sur $[r,s]$, $k'=\ell'$, et en dehors de cet intervalle,
+    $h'$ et $\ell'$ sont strictement négatives et $\alpha'(\ell-h)\leq 0$.
+
+    Prenons enfin $\beta:\R\to[0,1]$ lisse, paire, décroissante sur
+    $\R_+$, égale à $1$ au voisinage de $0$ et nulle pour $|u|\geq\delta/2$.
+    On pose dans les coordonnées précédentes
+    \[
+        g(t,u)=h(t)+u^2+\beta(u)(k(t)-h(t))
+    \]
+    et $g=f$ ailleurs. Comme $k=h$ au voisinage de $a$ et de $b$ et $\beta$
+    est nulle pour $|u|\geq\delta/2$, $g$ est lisse. Pour $t\notin[r,s]$, on a
+    $\partial_tg=(1-\beta)h'+\beta k'<0$. Pour $t\in[r,s]$, on a
+    $k(t)=\ell(t)<h(t)$, donc, si $u\neq 0$,
+    \[
+        u\partial_ug(t,u)=2u^2+u\beta'(u)(k(t)-h(t))>0
+    \]
+    et si $u=0$, $\partial_tg(t,0)=k'(t)<0$.
+    Ainsi $g$ n'a aucun point critique dans ce voisinage de l'arc. On l'a
+    choisi assez petit pour qu'il ne contienne pas d'autre point critique
+    de $f$ que $p$ et $q$. Au voisinage de tous les autres points critiques
+    de $f$, $g$ coïncide avec $f$. On a donc construit une fonction de Morse
+    ordonnée ayant deux points critiques de moins que $f$, ce qui contredit
+    le choix de $f$.
+\end{proof}
 
 \begin{thm}[de classification des surfaces]
     Soit $S$ une surface, alors elle homéomorphe à $T_g$ avec $g\geq 0$.
