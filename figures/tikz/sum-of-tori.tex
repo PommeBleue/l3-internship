@@ -1,36 +1,55 @@
-\begin{tikzpicture}
+% Figure 4 : les deux parties de T_2 reprennent le profil de T_1.
+\begin{tikzpicture}[thick, line cap=round, line join=round,
+    surface/.style={top color=black!13, bottom color=black!23,
+                    middle color=black!2},
+    cache/.style={dash pattern=on 2pt off 1.8pt}]
+    \definecolor{couture}{HTML}{233F8D}
+
+    % La courbe du premier plan se prolonge au-delà de l'ouverture.
+    \def\ouverture{%
+        % Profil intérieur et arc visible du premier plan.
+        \def\fond{(-.622,.038) .. controls (-.35,.265) and (.35,.265) .. (.622,.038)}
+        \shade[top color=black!6,bottom color=black!29]
+            \fond .. controls (.69,.105) and (.74,.18) .. (.77,.27)
+            -- (-.77,.27) .. controls (-.74,.18) and (-.69,.105) .. cycle;
+        \fill[white] \fond .. controls (.312,-.263) and (-.312,-.263) .. cycle;
+        \draw \fond;
+        \draw (-.77,.27) .. controls (-.56,-.34) and (.56,-.34) .. (.77,.27);
+    }
+
     % Sphère
-    \draw[thick] (0,0) circle (1cm);
-    \draw[thick] (-1,0) arc (180:360:1 and .25);
-    \draw[thick,dashed] (1,0) arc (0:180:1 and .25);
-    \node at (0,-1.2) [below] {$T_0=\mathbb S^2$};
+    \shade[ball color=gray!90, opacity=.2] (0,0) circle (.91);
+    \draw (0,0) circle (.91);
+    \draw[cache] (.91,0) arc (0:180:.91 and .215);
+    \draw (-.91,0) arc (180:360:.91 and .215);
 
-    % Tore 
-    \draw[thick] (3.5,0) ellipse (1.5cm and 1cm);
-    \draw[thick] (3.5,0) ellipse (.75cm and .25cm);
-    \draw[thick] (3.5,-1) arc (270:90:.2 and .375);
-    \draw[thick,dashed] (3.5,-1) arc (-90:90:.2 and .375);
-    \draw[thick] (3.5,.25) arc (270:90:.15 and .375);
-    \draw[thick,dashed] (3.5,.25) arc (-90:90:.15 and .375);
-    \node at (3.5,-1.2) [below] {$T_1=\T^2$};
+    % Tore
+    \begin{scope}[xshift=3.03cm]
+        \shade[draw,surface] (0,0) ellipse (1.36 and .91);
+        \ouverture
+    \end{scope}
 
-    % Quadruble tore
-    \node (p1) at (6,0) {};
-    \node (p2) at (7,1) {};
-    \node (p3) at (8,.5) {};
-    \node (p4) at (9,1) {};
-    \node (p5) at (10,0) {};
-    \node (p6) at (9,-1) {};
-    \node (p7) at (8,-.5) {};
-    \node (p8) at (7,-1) {};
-    \draw[thick] (7,0) circle (.5);
-    \draw[thick] (9,0) circle (.5);
-    \draw[thick] (8,-.5) arc (270:90:.15 and .5);
-    \draw[thick,dashed] (8,-.5) arc (-90:90:.15 and .5);
-    \draw[thick] (7,.5) arc (270:90:.05 and .25);
-    \draw[thick,dashed] (7,.5) arc (-90:90:.05 and .25);
-    \draw[thick] (9,.5) arc (270:90:.05 and .25);
-    \draw[thick,dashed] (9,.5) arc (-90:90:.05 and .25);
-    \path[thick,draw] plot [smooth cycle,tension=.9] coordinates {(p1) (p2) (p3) (p4) (p5) (p6) (p7) (p8)};
-    \node at (8,-1.2) [below] {$T_2=\T^2\#\T^2$};
+    % Somme connexe. Le profil du col se raccorde horizontalement
+    % aux deux tores et au cercle de recollement.
+    \begin{scope}[xshift=7.74cm]
+        \shade[draw,surface]
+            (-1.36,.91) arc (90:270:1.36 and .91)
+            .. controls (-.60,-.91) and (-.52,-.35) .. (0,-.35)
+            .. controls (.52,-.35) and (.60,-.91) .. (1.36,-.91)
+            arc (-90:90:1.36 and .91)
+            .. controls (.60,.91) and (.52,.35) .. (0,.35)
+            .. controls (-.52,.35) and (-.60,.91) .. cycle;
+        \foreach \x in {-1.36,1.36}{
+            \begin{scope}[xshift=\x cm]
+                \ouverture
+            \end{scope}
+        }
+        % Cercle suivant lequel on a recollé les deux tores privés d'un disque.
+        \draw[couture,cache] (0,-.35) arc (-90:90:.115 and .35);
+        \draw[couture] (0,.35) arc (90:270:.115 and .35);
+    \end{scope}
+
+    \node[below] at (0,-1.10) {$T_0=\mathbb{S}^2$};
+    \node[below] at (3.03,-1.10) {$T_1=\mathbb{T}^2$};
+    \node[below] at (7.74,-1.10) {$T_2=\mathbb{T}^2\mathbin{\#}\mathbb{T}^2$};
 \end{tikzpicture}
