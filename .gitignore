@@ -1,2 +1,6 @@
 .vscode
 .DS_Store
+output/*
+!output/*.pdf
+!output/*.bib
+!output/*.bbl
